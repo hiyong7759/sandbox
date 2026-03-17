@@ -3,20 +3,21 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>살아있는 정원 - Living Garden</title>
+    <title>Digital Garden - 디지털 정원</title>
     <style>
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700&family=Noto+Sans+KR:wght@300;400;700&display=swap');
+
         * { margin: 0; padding: 0; box-sizing: border-box; }
 
         body {
-            font-family: 'Segoe UI', sans-serif;
-            background: #1a1a2e;
-            color: #e0e0e0;
+            font-family: 'Noto Sans KR', sans-serif;
+            background: #05050f;
+            color: #c0d0e0;
             overflow: hidden;
             height: 100vh;
             display: flex;
         }
 
-        /* Garden Area */
         #garden-area {
             flex: 1;
             display: flex;
@@ -26,72 +27,80 @@
 
         #game-canvas {
             flex: 1;
-            background: linear-gradient(180deg, #87CEEB 0%, #87CEEB 60%, #5a8f3c 60%, #4a7a2e 100%);
+            background: #05050f;
         }
 
-        /* Environment Controls */
+        /* Panels - glass morphism with neon border */
+        .glass-panel {
+            background: rgba(8, 8, 25, 0.8);
+            backdrop-filter: blur(12px);
+            border-radius: 12px;
+            border: 1px solid rgba(100, 200, 255, 0.12);
+            box-shadow: 0 0 20px rgba(0, 150, 255, 0.05), inset 0 0 20px rgba(0, 100, 200, 0.03);
+        }
+
         #env-panel {
             position: absolute;
             top: 10px;
             left: 10px;
-            background: rgba(20, 20, 40, 0.85);
-            backdrop-filter: blur(10px);
-            border-radius: 12px;
             padding: 15px;
             width: 220px;
-            border: 1px solid rgba(255,255,255,0.1);
         }
 
         #env-panel h3 {
-            font-size: 13px;
-            color: #88ccff;
-            margin-bottom: 10px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            color: #00e5ff;
+            margin-bottom: 12px;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
         }
 
-        .env-slider-group {
-            margin-bottom: 10px;
-        }
+        .env-slider-group { margin-bottom: 10px; }
 
         .env-slider-group label {
             display: flex;
             justify-content: space-between;
             font-size: 11px;
-            color: #aaa;
-            margin-bottom: 3px;
+            color: #7090aa;
+            margin-bottom: 4px;
+        }
+
+        .env-slider-group .val {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 10px;
+            color: #00e5ff;
         }
 
         .env-slider-group input[type="range"] {
             width: 100%;
-            height: 6px;
+            height: 4px;
             -webkit-appearance: none;
-            background: rgba(255,255,255,0.1);
-            border-radius: 3px;
+            background: rgba(0, 229, 255, 0.1);
+            border-radius: 2px;
             outline: none;
         }
 
         .env-slider-group input[type="range"]::-webkit-slider-thumb {
             -webkit-appearance: none;
-            width: 14px;
-            height: 14px;
+            width: 12px;
+            height: 12px;
             border-radius: 50%;
             cursor: pointer;
+            box-shadow: 0 0 8px currentColor;
         }
 
-        #slider-sunlight::-webkit-slider-thumb { background: #ffcc00; }
-        #slider-moisture::-webkit-slider-thumb { background: #4499ff; }
-        #slider-temperature::-webkit-slider-thumb { background: #ff6644; }
-        #slider-nutrients::-webkit-slider-thumb { background: #44bb66; }
+        #slider-sunlight::-webkit-slider-thumb { background: #ffcc00; color: #ffcc00; }
+        #slider-moisture::-webkit-slider-thumb { background: #00aaff; color: #00aaff; }
+        #slider-temperature::-webkit-slider-thumb { background: #ff4466; color: #ff4466; }
+        #slider-nutrients::-webkit-slider-thumb { background: #00ff88; color: #00ff88; }
 
-        /* Stats */
         #stats-panel {
             position: absolute;
             top: 10px;
             right: 320px;
-            background: rgba(20, 20, 40, 0.85);
-            backdrop-filter: blur(10px);
-            border-radius: 12px;
             padding: 12px 15px;
-            border: 1px solid rgba(255,255,255,0.1);
             font-size: 12px;
         }
 
@@ -102,25 +111,36 @@
             margin-bottom: 4px;
         }
 
-        #stats-panel .stat-label { color: #aaa; }
-        #stats-panel .stat-value { color: #fff; font-weight: bold; }
+        #stats-panel .stat-label { color: #506070; font-size: 11px; }
+        #stats-panel .stat-value {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            color: #00e5ff;
+            text-shadow: 0 0 6px rgba(0, 229, 255, 0.4);
+        }
 
-        /* Almanac (도감) */
         #almanac-btn {
             position: absolute;
             bottom: 15px;
             left: 15px;
-            background: rgba(20, 20, 40, 0.85);
-            border: 1px solid rgba(255,255,255,0.15);
-            color: #88ccff;
-            padding: 8px 16px;
+            background: rgba(8, 8, 25, 0.8);
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            color: #00e5ff;
+            padding: 8px 18px;
             border-radius: 20px;
             cursor: pointer;
-            font-size: 13px;
+            font-size: 12px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 1px;
             backdrop-filter: blur(10px);
+            text-shadow: 0 0 8px rgba(0, 229, 255, 0.5);
+            transition: all 0.3s;
         }
 
-        #almanac-btn:hover { background: rgba(40, 40, 80, 0.9); }
+        #almanac-btn:hover {
+            background: rgba(0, 229, 255, 0.1);
+            box-shadow: 0 0 15px rgba(0, 229, 255, 0.2);
+        }
 
         #almanac-modal {
             display: none;
@@ -128,21 +148,25 @@
             top: 50%;
             left: 50%;
             transform: translate(-50%, -50%);
-            background: rgba(20, 20, 40, 0.95);
-            backdrop-filter: blur(15px);
+            background: rgba(8, 8, 25, 0.95);
+            backdrop-filter: blur(20px);
             border-radius: 16px;
             padding: 25px;
-            width: 500px;
+            width: 520px;
             max-height: 70vh;
             overflow-y: auto;
-            border: 1px solid rgba(255,255,255,0.1);
+            border: 1px solid rgba(0, 229, 255, 0.15);
+            box-shadow: 0 0 40px rgba(0, 150, 255, 0.1);
             z-index: 100;
         }
 
         #almanac-modal h2 {
-            color: #88ccff;
+            font-family: 'Orbitron', sans-serif;
+            color: #00e5ff;
             margin-bottom: 15px;
-            font-size: 18px;
+            font-size: 16px;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
         }
 
         .almanac-entry {
@@ -151,22 +175,22 @@
             gap: 12px;
             padding: 10px;
             border-radius: 8px;
-            margin-bottom: 8px;
-            background: rgba(255,255,255,0.03);
-            border: 1px solid rgba(255,255,255,0.05);
+            margin-bottom: 6px;
+            background: rgba(0, 229, 255, 0.02);
+            border: 1px solid rgba(0, 229, 255, 0.06);
+            transition: all 0.2s;
         }
 
-        .almanac-entry.undiscovered {
-            opacity: 0.3;
+        .almanac-entry:hover {
+            background: rgba(0, 229, 255, 0.05);
+            border-color: rgba(0, 229, 255, 0.15);
         }
 
-        .almanac-plant-icon {
-            width: 40px;
-            height: 40px;
-        }
+        .almanac-entry.undiscovered { opacity: 0.25; }
 
-        .almanac-info h4 { font-size: 13px; color: #ddd; }
-        .almanac-info p { font-size: 11px; color: #888; margin-top: 2px; }
+        .almanac-plant-icon { width: 40px; height: 40px; }
+        .almanac-info h4 { font-size: 13px; color: #c0d0e0; }
+        .almanac-info p { font-size: 11px; color: #506070; margin-top: 2px; }
 
         .almanac-close {
             position: absolute;
@@ -174,7 +198,7 @@
             right: 15px;
             background: none;
             border: none;
-            color: #888;
+            color: #506070;
             font-size: 20px;
             cursor: pointer;
         }
@@ -182,54 +206,56 @@
         /* Chat Panel */
         #chat-panel {
             width: 310px;
-            background: rgba(15, 15, 30, 0.95);
-            border-left: 1px solid rgba(255,255,255,0.08);
+            background: rgba(5, 5, 18, 0.98);
+            border-left: 1px solid rgba(0, 229, 255, 0.08);
             display: flex;
             flex-direction: column;
         }
 
         #chat-header {
             padding: 15px;
-            border-bottom: 1px solid rgba(255,255,255,0.08);
+            border-bottom: 1px solid rgba(0, 229, 255, 0.08);
             display: flex;
             align-items: center;
             gap: 10px;
         }
 
         #chat-header .agent-avatar {
-            width: 36px;
-            height: 36px;
+            width: 38px;
+            height: 38px;
             border-radius: 50%;
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 18px;
+            border: 1px solid rgba(0, 229, 255, 0.2);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.15);
         }
 
         #chat-header .agent-info h3 {
             font-size: 14px;
-            color: #fff;
+            color: #e0f0ff;
         }
 
         #chat-header .agent-info p {
-            font-size: 11px;
-            color: #888;
+            font-size: 10px;
+            color: #506070;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 0.5px;
         }
 
         #agent-select {
             padding: 8px 12px;
             margin: 10px 15px;
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0, 229, 255, 0.04);
+            border: 1px solid rgba(0, 229, 255, 0.1);
             border-radius: 8px;
-            color: #ddd;
+            color: #8099aa;
             font-size: 12px;
             cursor: pointer;
         }
 
-        #agent-select option {
-            background: #1a1a2e;
-        }
+        #agent-select option { background: #0a0a1e; }
 
         #chat-messages {
             flex: 1;
@@ -255,69 +281,79 @@
         }
 
         .chat-msg.agent {
-            background: rgba(255,255,255,0.08);
-            color: #ddd;
+            background: rgba(0, 229, 255, 0.06);
+            color: #b0c8d8;
             align-self: flex-start;
             border-bottom-left-radius: 4px;
+            border: 1px solid rgba(0, 229, 255, 0.08);
         }
 
         .chat-msg.user {
-            background: #2d5a27;
-            color: #fff;
+            background: rgba(180, 0, 255, 0.15);
+            color: #d8c0f0;
             align-self: flex-end;
             border-bottom-right-radius: 4px;
+            border: 1px solid rgba(180, 0, 255, 0.15);
         }
 
         .chat-msg.system {
-            background: rgba(136, 204, 255, 0.1);
-            color: #88ccff;
+            background: rgba(0, 255, 136, 0.06);
+            color: #00ff88;
             align-self: center;
             font-size: 11px;
             text-align: center;
             border-radius: 8px;
+            font-family: 'Orbitron', sans-serif;
+            letter-spacing: 0.5px;
+            border: 1px solid rgba(0, 255, 136, 0.1);
         }
 
         #chat-input-area {
             padding: 12px;
-            border-top: 1px solid rgba(255,255,255,0.08);
+            border-top: 1px solid rgba(0, 229, 255, 0.08);
             display: flex;
             gap: 8px;
         }
 
         #chat-input {
             flex: 1;
-            background: rgba(255,255,255,0.08);
-            border: 1px solid rgba(255,255,255,0.1);
+            background: rgba(0, 229, 255, 0.04);
+            border: 1px solid rgba(0, 229, 255, 0.1);
             border-radius: 20px;
             padding: 10px 16px;
-            color: #fff;
+            color: #c0d8e8;
             font-size: 13px;
             outline: none;
+            transition: border-color 0.3s;
         }
 
-        #chat-input::placeholder { color: #666; }
+        #chat-input::placeholder { color: #304050; }
 
         #chat-input:focus {
-            border-color: rgba(136, 204, 255, 0.4);
+            border-color: rgba(0, 229, 255, 0.3);
+            box-shadow: 0 0 10px rgba(0, 229, 255, 0.1);
         }
 
         #chat-send {
-            background: #2d5a27;
-            border: none;
+            background: rgba(180, 0, 255, 0.2);
+            border: 1px solid rgba(180, 0, 255, 0.3);
             border-radius: 50%;
             width: 38px;
             height: 38px;
-            color: #fff;
+            color: #cc88ff;
             font-size: 16px;
             cursor: pointer;
             display: flex;
             align-items: center;
             justify-content: center;
+            transition: all 0.3s;
         }
 
-        #chat-send:hover { background: #3a7a33; }
+        #chat-send:hover {
+            background: rgba(180, 0, 255, 0.3);
+            box-shadow: 0 0 12px rgba(180, 0, 255, 0.3);
+        }
 
-        /* Speed Controls */
         #speed-controls {
             position: absolute;
             bottom: 15px;
@@ -325,133 +361,123 @@
             transform: translateX(-50%);
             display: flex;
             gap: 5px;
-            background: rgba(20, 20, 40, 0.85);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 5px;
-            border: 1px solid rgba(255,255,255,0.1);
+            padding: 4px;
         }
 
         .speed-btn {
             background: none;
-            border: none;
-            color: #888;
-            padding: 6px 12px;
+            border: 1px solid rgba(0, 229, 255, 0.1);
+            color: #304050;
+            padding: 5px 12px;
             border-radius: 15px;
             cursor: pointer;
-            font-size: 12px;
+            font-size: 11px;
+            font-family: 'Orbitron', sans-serif;
+            transition: all 0.3s;
         }
 
         .speed-btn.active {
-            background: rgba(255,255,255,0.15);
-            color: #fff;
+            background: rgba(0, 229, 255, 0.1);
+            color: #00e5ff;
+            border-color: rgba(0, 229, 255, 0.3);
+            text-shadow: 0 0 6px rgba(0, 229, 255, 0.5);
         }
 
-        /* Day/Night indicator */
         #time-display {
             position: absolute;
             top: 15px;
             left: 50%;
             transform: translateX(-50%);
-            background: rgba(20, 20, 40, 0.85);
-            backdrop-filter: blur(10px);
-            border-radius: 20px;
-            padding: 6px 16px;
-            font-size: 12px;
-            color: #ddd;
-            border: 1px solid rgba(255,255,255,0.1);
+            padding: 6px 20px;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            color: #00e5ff;
+            letter-spacing: 2px;
+            text-shadow: 0 0 10px rgba(0, 229, 255, 0.5);
         }
 
-        /* Scrollbar */
-        ::-webkit-scrollbar { width: 4px; }
+        ::-webkit-scrollbar { width: 3px; }
         ::-webkit-scrollbar-track { background: transparent; }
-        ::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.15); border-radius: 2px; }
+        ::-webkit-scrollbar-thumb { background: rgba(0, 229, 255, 0.15); border-radius: 2px; }
     </style>
 </head>
 <body>
     <div id="garden-area">
         <canvas id="game-canvas"></canvas>
 
-        <!-- Environment Controls -->
-        <div id="env-panel">
-            <h3>🌍 환경 설정</h3>
+        <div id="env-panel" class="glass-panel">
+            <h3>ENVIRONMENT</h3>
             <div class="env-slider-group">
-                <label><span>☀️ 일조량</span><span id="val-sunlight">50%</span></label>
+                <label><span>LIGHT</span><span class="val" id="val-sunlight">50%</span></label>
                 <input type="range" id="slider-sunlight" min="0" max="100" value="50">
             </div>
             <div class="env-slider-group">
-                <label><span>💧 수분</span><span id="val-moisture">50%</span></label>
+                <label><span>MOISTURE</span><span class="val" id="val-moisture">50%</span></label>
                 <input type="range" id="slider-moisture" min="0" max="100" value="50">
             </div>
             <div class="env-slider-group">
-                <label><span>🌡️ 온도</span><span id="val-temperature">22°C</span></label>
+                <label><span>TEMP</span><span class="val" id="val-temperature">22°C</span></label>
                 <input type="range" id="slider-temperature" min="0" max="45" value="22">
             </div>
             <div class="env-slider-group">
-                <label><span>🧪 영양분</span><span id="val-nutrients">50%</span></label>
+                <label><span>NUTRIENT</span><span class="val" id="val-nutrients">50%</span></label>
                 <input type="range" id="slider-nutrients" min="0" max="100" value="50">
             </div>
         </div>
 
-        <!-- Time Display -->
-        <div id="time-display">🌱 1일차 - 아침</div>
+        <div id="time-display" class="glass-panel">CYCLE 001 — DAWN</div>
 
-        <!-- Stats -->
-        <div id="stats-panel">
+        <div id="stats-panel" class="glass-panel">
             <div class="stat-row">
-                <span class="stat-label">식물 종류</span>
+                <span class="stat-label">SPECIES</span>
                 <span class="stat-value" id="stat-species">0</span>
             </div>
             <div class="stat-row">
-                <span class="stat-label">총 식물 수</span>
+                <span class="stat-label">TOTAL</span>
                 <span class="stat-value" id="stat-total">0</span>
             </div>
             <div class="stat-row">
-                <span class="stat-label">생태 균형</span>
-                <span class="stat-value" id="stat-balance">안정</span>
+                <span class="stat-label">BALANCE</span>
+                <span class="stat-value" id="stat-balance">STABLE</span>
             </div>
             <div class="stat-row">
-                <span class="stat-label">발견한 종</span>
-                <span class="stat-value" id="stat-discovered">0 / 24</span>
+                <span class="stat-label">FOUND</span>
+                <span class="stat-value" id="stat-discovered">0/24</span>
             </div>
         </div>
 
-        <!-- Almanac Button -->
-        <button id="almanac-btn">📖 도감</button>
+        <button id="almanac-btn" class="glass-panel">CODEX</button>
 
-        <!-- Almanac Modal -->
         <div id="almanac-modal">
             <button class="almanac-close" onclick="toggleAlmanac()">&times;</button>
-            <h2>📖 식물 도감</h2>
+            <h2>PLANT CODEX</h2>
             <div id="almanac-list"></div>
         </div>
 
-        <!-- Speed Controls -->
-        <div id="speed-controls">
-            <button class="speed-btn" data-speed="0" onclick="setSpeed(0)">⏸</button>
-            <button class="speed-btn active" data-speed="1" onclick="setSpeed(1)">▶</button>
-            <button class="speed-btn" data-speed="2" onclick="setSpeed(2)">▶▶</button>
-            <button class="speed-btn" data-speed="3" onclick="setSpeed(3)">▶▶▶</button>
+        <div id="speed-controls" class="glass-panel">
+            <button class="speed-btn" data-speed="0" onclick="setSpeed(0)">PAUSE</button>
+            <button class="speed-btn active" data-speed="1" onclick="setSpeed(1)">1X</button>
+            <button class="speed-btn" data-speed="2" onclick="setSpeed(2)">2X</button>
+            <button class="speed-btn" data-speed="3" onclick="setSpeed(3)">5X</button>
         </div>
     </div>
 
-    <!-- Chat Panel -->
     <div id="chat-panel">
         <div id="chat-header">
-            <div class="agent-avatar" id="agent-avatar" style="background: #2d5a27;">🌿</div>
+            <div class="agent-avatar" id="agent-avatar" style="background: rgba(0,229,255,0.1);">🌿</div>
             <div class="agent-info">
                 <h3 id="agent-name">꼼꼼이</h3>
-                <p id="agent-desc">신중하고 꼼꼼한 정원사</p>
+                <p id="agent-desc">CAREFUL GARDENER v1.0</p>
             </div>
         </div>
         <select id="agent-select">
-            <option value="careful">🌿 꼼꼼이 - 신중한 정원사</option>
-            <option value="bold">🔥 대담이 - 실험적 정원사</option>
-            <option value="lazy">😴 느긋이 - 자유로운 정원사</option>
+            <option value="careful">🌿 꼼꼼이 — Careful</option>
+            <option value="bold">🔥 대담이 — Bold</option>
+            <option value="lazy">😴 느긋이 — Lazy</option>
         </select>
         <div id="chat-messages"></div>
         <div id="chat-input-area">
-            <input type="text" id="chat-input" placeholder="정원사에게 말하기..." />
+            <input type="text" id="chat-input" placeholder="정원사에게 명령..." />
             <button id="chat-send">➤</button>
         </div>
     </div>

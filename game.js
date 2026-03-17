@@ -1,126 +1,126 @@
 // =============================================
-// 살아있는 정원 - Living Garden
+// Digital Garden - 사이버펑크 정원
 // =============================================
 
 // --- Plant Species Database ---
 const PLANT_DB = [
-    // Common plants (easy conditions)
+    // Common
     { id: 'dandelion', name: '민들레', rarity: 'common', emoji: '🌼',
-      color: '#FFD700', petalColor: '#FFE44D', stemColor: '#4a8c3f',
+      glowColor: '#00ffaa', coreColor: '#00cc88', circuitColor: '#00aa66',
       conditions: { sunlight: [30,80], moisture: [20,70], temperature: [10,35], nutrients: [10,60] },
-      description: '어디서나 잘 자라는 강인한 꽃', growthRate: 1.2, maxSize: 0.8 },
+      description: '어디서나 자라는 기본 디지털 식물', growthRate: 1.2, maxSize: 0.8 },
     { id: 'clover', name: '클로버', rarity: 'common', emoji: '☘️',
-      color: '#3CB371', petalColor: '#45c97a', stemColor: '#2e8b57',
+      glowColor: '#44ffbb', coreColor: '#22dd99', circuitColor: '#11bb77',
       conditions: { sunlight: [20,60], moisture: [30,70], temperature: [10,30], nutrients: [20,50] },
-      description: '행운의 상징, 작고 귀여운 풀', growthRate: 1.5, maxSize: 0.5 },
+      description: '데이터 행운의 상징', growthRate: 1.5, maxSize: 0.5 },
     { id: 'daisy', name: '데이지', rarity: 'common', emoji: '🌸',
-      color: '#FFB6C1', petalColor: '#FFC0CB', stemColor: '#5a9e4b',
+      glowColor: '#ff88cc', coreColor: '#ff66aa', circuitColor: '#cc4488',
       conditions: { sunlight: [40,80], moisture: [30,60], temperature: [15,30], nutrients: [20,50] },
-      description: '하얀 꽃잎이 사랑스러운 꽃', growthRate: 1.0, maxSize: 0.9 },
+      description: '핑크빛 회로를 가진 꽃', growthRate: 1.0, maxSize: 0.9 },
     { id: 'grass', name: '잔디', rarity: 'common', emoji: '🌿',
-      color: '#6B8E23', petalColor: '#7CFC00', stemColor: '#556B2F',
+      glowColor: '#33ff66', coreColor: '#22cc55', circuitColor: '#119933',
       conditions: { sunlight: [20,90], moisture: [20,80], temperature: [5,35], nutrients: [10,70] },
-      description: '기본적인 초록 잔디', growthRate: 2.0, maxSize: 0.4 },
+      description: '기본 디지털 초목', growthRate: 2.0, maxSize: 0.4 },
 
-    // Uncommon plants
+    // Uncommon
     { id: 'sunflower', name: '해바라기', rarity: 'uncommon', emoji: '🌻',
-      color: '#FFD700', petalColor: '#FFA500', stemColor: '#4a7a2e',
+      glowColor: '#ffcc00', coreColor: '#ffaa00', circuitColor: '#cc8800',
       conditions: { sunlight: [60,95], moisture: [30,60], temperature: [20,35], nutrients: [40,70] },
-      description: '태양을 향해 자라는 큰 꽃', growthRate: 0.8, maxSize: 1.4 },
+      description: '강렬한 에너지를 방출하는 대형 식물', growthRate: 0.8, maxSize: 1.4 },
     { id: 'tulip', name: '튤립', rarity: 'uncommon', emoji: '🌷',
-      color: '#FF6347', petalColor: '#FF4500', stemColor: '#3d8b37',
+      glowColor: '#ff4466', coreColor: '#dd2244', circuitColor: '#bb1133',
       conditions: { sunlight: [40,70], moisture: [40,65], temperature: [12,25], nutrients: [40,65] },
-      description: '우아한 컵 모양의 꽃', growthRate: 0.7, maxSize: 1.0 },
+      description: '정제된 형태의 디지털 꽃', growthRate: 0.7, maxSize: 1.0 },
     { id: 'mushroom', name: '버섯', rarity: 'uncommon', emoji: '🍄',
-      color: '#CD853F', petalColor: '#DEB887', stemColor: '#F5F5DC',
+      glowColor: '#bb88ff', coreColor: '#9966dd', circuitColor: '#7744bb',
       conditions: { sunlight: [5,30], moisture: [60,95], temperature: [15,28], nutrients: [30,70] },
-      description: '어둡고 습한 곳을 좋아하는 균류', growthRate: 1.3, maxSize: 0.7 },
+      description: '어둠 속에서 보라빛으로 빛나는 균류', growthRate: 1.3, maxSize: 0.7 },
     { id: 'fern', name: '고사리', rarity: 'uncommon', emoji: '🌿',
-      color: '#228B22', petalColor: '#32CD32', stemColor: '#006400',
+      glowColor: '#00ff88', coreColor: '#00dd66', circuitColor: '#00aa44',
       conditions: { sunlight: [10,40], moisture: [50,85], temperature: [15,30], nutrients: [30,60] },
-      description: '그늘에서 우아하게 펼쳐지는 잎', growthRate: 0.9, maxSize: 1.0 },
+      description: '프랙탈 패턴의 디지털 잎', growthRate: 0.9, maxSize: 1.0 },
     { id: 'lavender', name: '라벤더', rarity: 'uncommon', emoji: '💜',
-      color: '#9370DB', petalColor: '#BA55D3', stemColor: '#6B8E23',
+      glowColor: '#cc66ff', coreColor: '#aa44dd', circuitColor: '#8822bb',
       conditions: { sunlight: [50,85], moisture: [15,40], temperature: [18,32], nutrients: [20,45] },
-      description: '향긋한 보라색 허브', growthRate: 0.8, maxSize: 0.9 },
+      description: '보라빛 전파를 발산하는 허브', growthRate: 0.8, maxSize: 0.9 },
     { id: 'cactus', name: '선인장', rarity: 'uncommon', emoji: '🌵',
-      color: '#2E8B57', petalColor: '#3CB371', stemColor: '#228B22',
+      glowColor: '#00ffcc', coreColor: '#00ddaa', circuitColor: '#00bb88',
       conditions: { sunlight: [70,100], moisture: [0,25], temperature: [25,45], nutrients: [5,30] },
-      description: '건조한 환경의 왕', growthRate: 0.4, maxSize: 1.2 },
+      description: '건조 환경에 최적화된 저전력 식물', growthRate: 0.4, maxSize: 1.2 },
 
-    // Rare plants
+    // Rare
     { id: 'orchid', name: '난초', rarity: 'rare', emoji: '🌺',
-      color: '#DA70D6', petalColor: '#EE82EE', stemColor: '#4a7a2e',
+      glowColor: '#ff66ff', coreColor: '#dd44dd', circuitColor: '#bb22bb',
       conditions: { sunlight: [30,55], moisture: [50,75], temperature: [18,28], nutrients: [40,65] },
-      description: '섬세하고 고귀한 열대 꽃', growthRate: 0.5, maxSize: 1.1 },
+      description: '복잡한 회로 패턴의 고급 식물', growthRate: 0.5, maxSize: 1.1 },
     { id: 'rose', name: '장미', rarity: 'rare', emoji: '🌹',
-      color: '#DC143C', petalColor: '#FF1493', stemColor: '#2d5a27',
+      glowColor: '#ff0066', coreColor: '#dd0044', circuitColor: '#bb0033',
       conditions: { sunlight: [45,75], moisture: [40,65], temperature: [15,28], nutrients: [50,75] },
-      description: '가시 속에 숨은 아름다움', growthRate: 0.6, maxSize: 1.2 },
+      description: '위험하고 아름다운 전기 가시', growthRate: 0.6, maxSize: 1.2 },
     { id: 'bamboo', name: '대나무', rarity: 'rare', emoji: '🎋',
-      color: '#6B8E23', petalColor: '#9ACD32', stemColor: '#556B2F',
+      glowColor: '#66ffaa', coreColor: '#44dd88', circuitColor: '#22bb66',
       conditions: { sunlight: [40,70], moisture: [55,80], temperature: [18,32], nutrients: [45,70] },
-      description: '빠르게 자라는 동양의 상징', growthRate: 1.8, maxSize: 1.6 },
+      description: '수직으로 데이터를 전송하는 구조체', growthRate: 1.8, maxSize: 1.6 },
     { id: 'bonsai', name: '분재', rarity: 'rare', emoji: '🌳',
-      color: '#556B2F', petalColor: '#6B8E23', stemColor: '#8B4513',
+      glowColor: '#88ffcc', coreColor: '#66ddaa', circuitColor: '#44bb88',
       conditions: { sunlight: [35,60], moisture: [35,55], temperature: [15,25], nutrients: [35,55] },
-      description: '작지만 거대한 존재감', growthRate: 0.2, maxSize: 1.3 },
+      description: '압축된 디지털 생태계', growthRate: 0.2, maxSize: 1.3 },
 
-    // Epic plants
+    // Epic
     { id: 'venus', name: '파리지옥', rarity: 'epic', emoji: '🪴',
-      color: '#32CD32', petalColor: '#FF4500', stemColor: '#228B22',
+      glowColor: '#ff4400', coreColor: '#dd3300', circuitColor: '#00ff44',
       conditions: { sunlight: [50,75], moisture: [65,90], temperature: [20,30], nutrients: [10,30] },
-      description: '벌레를 잡아먹는 식충식물', growthRate: 0.4, maxSize: 1.0 },
+      description: '공격형 바이러스 탐지 식물', growthRate: 0.4, maxSize: 1.0 },
     { id: 'cherry_blossom', name: '벚꽃', rarity: 'epic', emoji: '🌸',
-      color: '#FFB7C5', petalColor: '#FFC0CB', stemColor: '#8B4513',
+      glowColor: '#ffaacc', coreColor: '#ff88aa', circuitColor: '#dd6688',
       conditions: { sunlight: [45,70], moisture: [40,60], temperature: [10,20], nutrients: [40,60] },
-      description: '봄의 상징, 흩날리는 꽃잎', growthRate: 0.3, maxSize: 1.8 },
+      description: '분해되며 파티클을 흩뿌리는 꽃', growthRate: 0.3, maxSize: 1.8 },
     { id: 'lotus', name: '연꽃', rarity: 'epic', emoji: '🪷',
-      color: '#FFB6C1', petalColor: '#FF69B4', stemColor: '#2E8B57',
+      glowColor: '#ff88ff', coreColor: '#dd66dd', circuitColor: '#00aaff',
       conditions: { sunlight: [50,75], moisture: [80,100], temperature: [22,35], nutrients: [30,55] },
-      description: '진흙 속에서 피어나는 고결함', growthRate: 0.5, maxSize: 1.3 },
+      description: '수중 데이터에서 피어나는 정화 식물', growthRate: 0.5, maxSize: 1.3 },
     { id: 'wisteria', name: '등나무', rarity: 'epic', emoji: '💜',
-      color: '#8A2BE2', petalColor: '#9932CC', stemColor: '#654321',
+      glowColor: '#aa44ff', coreColor: '#8822dd', circuitColor: '#6600bb',
       conditions: { sunlight: [40,65], moisture: [45,70], temperature: [15,28], nutrients: [45,65] },
-      description: '보라빛 꽃이 폭포처럼 흐르는', growthRate: 0.4, maxSize: 1.7 },
+      description: '하늘에서 쏟아지는 보라빛 데이터 스트림', growthRate: 0.4, maxSize: 1.7 },
 
-    // Legendary plants
+    // Legendary
     { id: 'world_tree', name: '세계수', rarity: 'legendary', emoji: '🌳',
-      color: '#FFD700', petalColor: '#ADFF2F', stemColor: '#8B6914',
+      glowColor: '#ffdd00', coreColor: '#ffcc00', circuitColor: '#00ffdd',
       conditions: { sunlight: [45,55], moisture: [45,55], temperature: [20,25], nutrients: [45,55] },
-      description: '완벽한 균형에서만 탄생하는 전설의 나무', growthRate: 0.1, maxSize: 2.5 },
+      description: '완벽한 균형에서 생성되는 마스터 노드', growthRate: 0.1, maxSize: 2.5 },
     { id: 'crystal_flower', name: '수정꽃', rarity: 'legendary', emoji: '💎',
-      color: '#E0FFFF', petalColor: '#87CEFA', stemColor: '#B0C4DE',
+      glowColor: '#aaeeff', coreColor: '#88ccff', circuitColor: '#66aadd',
       conditions: { sunlight: [80,100], moisture: [0,15], temperature: [0,10], nutrients: [60,80] },
-      description: '극한 환경에서 결정화된 신비한 꽃', growthRate: 0.05, maxSize: 1.5 },
+      description: '극한 환경에서 결정화된 데이터 구조체', growthRate: 0.05, maxSize: 1.5 },
     { id: 'moonflower', name: '달빛꽃', rarity: 'legendary', emoji: '🌙',
-      color: '#F0F8FF', petalColor: '#E6E6FA', stemColor: '#4682B4',
+      glowColor: '#eeeeff', coreColor: '#ccccff', circuitColor: '#aaaadd',
       conditions: { sunlight: [0,10], moisture: [40,60], temperature: [5,15], nutrients: [50,70] },
-      description: '어둠 속에서만 빛나는 전설의 꽃', growthRate: 0.08, maxSize: 1.4 },
+      description: '다크넷에서만 발견되는 전설의 꽃', growthRate: 0.08, maxSize: 1.4 },
     { id: 'rainbow_bloom', name: '무지개꽃', rarity: 'legendary', emoji: '🌈',
-      color: '#FF0000', petalColor: '#FF69B4', stemColor: '#228B22',
+      glowColor: '#ffffff', coreColor: '#ffaaff', circuitColor: '#aaffaa',
       conditions: { sunlight: [48,52], moisture: [70,80], temperature: [20,25], nutrients: [48,52] },
-      description: '일곱 빛깔로 빛나는 기적의 꽃', growthRate: 0.06, maxSize: 1.6 },
+      description: '모든 주파수를 동시에 방출하는 기적', growthRate: 0.06, maxSize: 1.6 },
     { id: 'ghost_orchid', name: '유령란', rarity: 'legendary', emoji: '👻',
-      color: '#F8F8FF', petalColor: '#FFFAFA', stemColor: '#DCDCDC',
+      glowColor: '#ffffff', coreColor: '#eeeeff', circuitColor: '#ccccee',
       conditions: { sunlight: [5,15], moisture: [70,90], temperature: [18,24], nutrients: [55,75] },
-      description: '투명하게 빛나는 유령 같은 난초', growthRate: 0.07, maxSize: 1.2 },
+      description: '존재와 비존재 사이를 떠도는 유령 데이터', growthRate: 0.07, maxSize: 1.2 },
 ];
 
 const RARITY_COLORS = {
-    common: '#aaaaaa',
-    uncommon: '#55bb55',
-    rare: '#5599ff',
-    epic: '#bb55ff',
+    common: '#556677',
+    uncommon: '#00cc66',
+    rare: '#0088ff',
+    epic: '#aa44ff',
     legendary: '#ffaa00'
 };
 
 const RARITY_NAMES = {
-    common: '일반',
-    uncommon: '비일반',
-    rare: '희귀',
-    epic: '영웅',
-    legendary: '전설'
+    common: 'COMMON',
+    uncommon: 'UNCOMMON',
+    rare: 'RARE',
+    epic: 'EPIC',
+    legendary: 'LEGENDARY'
 };
 
 // --- Agent Personalities ---
@@ -128,12 +128,12 @@ const AGENTS = {
     careful: {
         name: '꼼꼼이',
         emoji: '🌿',
-        color: '#2d5a27',
-        desc: '신중하고 꼼꼼한 정원사',
+        color: 'rgba(0,229,255,0.15)',
+        desc: 'CAREFUL GARDENER v1.0',
         personality: {
             greetings: [
-                '안녕하세요, 사장님! 오늘도 정원이 잘 자라고 있네요.',
-                '정원 상태를 꼼꼼히 살펴봤어요. 보고드릴게요!',
+                '시스템 온라인. 정원 스캔 완료. 모든 노드 정상 가동 중.',
+                '정원 상태를 정밀 분석했어요. 보고드릴게요.',
             ],
             style: 'careful',
             actionDelay: 0.8,
@@ -145,12 +145,12 @@ const AGENTS = {
     bold: {
         name: '대담이',
         emoji: '🔥',
-        color: '#8b3a3a',
-        desc: '실험적이고 과감한 정원사',
+        color: 'rgba(255,68,102,0.15)',
+        desc: 'BOLD GARDENER v2.0',
         personality: {
             greetings: [
-                '오! 사장님! 오늘은 좀 미친 실험 해봐도 됩니다?!',
-                '새로운 거 시도하고 싶어서 손이 근질근질해요!',
+                '오! 오버클럭 준비 완료! 오늘은 뭘 해킹해볼까요?!',
+                '새로운 실험 프로토콜 대기 중! 시작합시다!',
             ],
             style: 'bold',
             actionDelay: 0.4,
@@ -162,12 +162,12 @@ const AGENTS = {
     lazy: {
         name: '느긋이',
         emoji: '😴',
-        color: '#5a5a3a',
-        desc: '자유로운 영혼의 정원사',
+        color: 'rgba(170,136,255,0.15)',
+        desc: 'LAZY GARDENER v0.5',
         personality: {
             greetings: [
-                '음... 아 네, 왔어요... 정원 괜찮은 것 같은데요?',
-                '하아... 오늘 날씨 좋네요. 정원도 뭐 그럭저럭...',
+                '음... 슬립 모드에서 복귀... 정원은 대충 괜찮아 보여요...',
+                '하아... 저전력 모드 가동 중... 뭐 시키실 거예요...?',
             ],
             style: 'lazy',
             actionDelay: 1.5,
@@ -178,24 +178,97 @@ const AGENTS = {
     }
 };
 
+// --- Particle System ---
+const particles = [];
+const MAX_PARTICLES = 150;
+
+function spawnParticle(x, y, type, color) {
+    if (particles.length >= MAX_PARTICLES) return;
+    particles.push({
+        x, y,
+        vx: (Math.random() - 0.5) * 0.8,
+        vy: -Math.random() * 1.2 - 0.3,
+        life: 1,
+        decay: 0.003 + Math.random() * 0.005,
+        size: 1 + Math.random() * 3,
+        color: color || '#00e5ff',
+        type: type || 'dot', // dot, leaf, spark
+        angle: Math.random() * Math.PI * 2,
+        spin: (Math.random() - 0.5) * 0.05,
+    });
+}
+
+function updateParticles() {
+    for (let i = particles.length - 1; i >= 0; i--) {
+        const p = particles[i];
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += (p.type === 'leaf' ? 0.003 : -0.005);
+        p.vx += (Math.random() - 0.5) * 0.05;
+        p.life -= p.decay;
+        p.angle += p.spin;
+        if (p.life <= 0) particles.splice(i, 1);
+    }
+}
+
+function drawParticles(ctx) {
+    for (const p of particles) {
+        ctx.save();
+        ctx.globalAlpha = p.life * 0.7;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.angle);
+
+        if (p.type === 'leaf') {
+            ctx.fillStyle = p.color;
+            ctx.shadowColor = p.color;
+            ctx.shadowBlur = 6;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, p.size * 2, p.size, 0, 0, Math.PI * 2);
+            ctx.fill();
+        } else if (p.type === 'spark') {
+            ctx.fillStyle = p.color;
+            ctx.shadowColor = p.color;
+            ctx.shadowBlur = 10;
+            ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size);
+        } else {
+            ctx.fillStyle = p.color;
+            ctx.shadowColor = p.color;
+            ctx.shadowBlur = 8;
+            ctx.beginPath();
+            ctx.arc(0, 0, p.size, 0, Math.PI * 2);
+            ctx.fill();
+        }
+        ctx.restore();
+    }
+}
+
+// --- Ambient floating particles ---
+function spawnAmbientParticles(canvasW, canvasH) {
+    if (Math.random() < 0.15 && particles.length < MAX_PARTICLES) {
+        const colors = ['#00e5ff', '#ff44aa', '#aa66ff', '#00ff88', '#ffcc00'];
+        const types = ['dot', 'leaf', 'spark'];
+        spawnParticle(
+            Math.random() * canvasW,
+            canvasH * 0.4 + Math.random() * canvasH * 0.6,
+            types[Math.floor(Math.random() * types.length)],
+            colors[Math.floor(Math.random() * colors.length)]
+        );
+    }
+}
+
 // --- Game State ---
 const state = {
     day: 1,
-    timeOfDay: 0, // 0-1 (0=dawn, 0.25=noon, 0.5=dusk, 0.75=midnight)
+    timeOfDay: 0,
     speed: 1,
-    environment: {
-        sunlight: 50,
-        moisture: 50,
-        temperature: 22,
-        nutrients: 50,
-    },
-    plants: [], // { species, x, y, growth, health, age }
+    environment: { sunlight: 50, moisture: 50, temperature: 22, nutrients: 50 },
+    plants: [],
     discoveredSpecies: new Set(),
     currentAgent: 'careful',
     agentExperience: { careful: 0, bold: 0, lazy: 0 },
     gridCols: 12,
     gridRows: 6,
-    grid: null, // 2D array
+    grid: null,
     spawnCooldown: 0,
     notifications: [],
 };
@@ -226,15 +299,12 @@ initGrid();
 
 // --- Drawing Functions ---
 
-function getGroundY() {
-    return canvas.height * 0.55;
-}
+function getGroundY() { return canvas.height * 0.5; }
 
 function getCellSize() {
     const groundY = getGroundY();
     const gardenHeight = canvas.height - groundY;
-    const gardenWidth = canvas.width;
-    const cellW = gardenWidth / state.gridCols;
+    const cellW = canvas.width / state.gridCols;
     const cellH = gardenHeight / state.gridRows;
     return { w: cellW, h: cellH };
 }
@@ -248,58 +318,79 @@ function getCellPos(row, col) {
     };
 }
 
-function drawSky() {
-    const t = state.timeOfDay;
-    let skyTop, skyBottom;
-
-    if (t < 0.25) { // dawn to noon
-        const f = t / 0.25;
-        skyTop = lerpColor('#1a1a3e', '#4a90d9', f);
-        skyBottom = lerpColor('#2a2a4e', '#87CEEB', f);
-    } else if (t < 0.5) { // noon to dusk
-        const f = (t - 0.25) / 0.25;
-        skyTop = lerpColor('#4a90d9', '#ff7744', f);
-        skyBottom = lerpColor('#87CEEB', '#ffaa66', f);
-    } else if (t < 0.75) { // dusk to midnight
-        const f = (t - 0.5) / 0.25;
-        skyTop = lerpColor('#ff7744', '#0a0a2e', f);
-        skyBottom = lerpColor('#ffaa66', '#1a1a3e', f);
-    } else { // midnight to dawn
-        const f = (t - 0.75) / 0.25;
-        skyTop = lerpColor('#0a0a2e', '#1a1a3e', f);
-        skyBottom = lerpColor('#1a1a3e', '#2a2a4e', f);
-    }
-
-    const grad = ctx.createLinearGradient(0, 0, 0, getGroundY());
-    grad.addColorStop(0, skyTop);
-    grad.addColorStop(1, skyBottom);
+// --- Dark Cyberpunk Background ---
+function drawBackground() {
+    // Deep dark gradient
+    const grad = ctx.createLinearGradient(0, 0, 0, canvas.height);
+    grad.addColorStop(0, '#030010');
+    grad.addColorStop(0.3, '#050520');
+    grad.addColorStop(0.5, '#080830');
+    grad.addColorStop(1, '#0a0618');
     ctx.fillStyle = grad;
-    ctx.fillRect(0, 0, canvas.width, getGroundY());
+    ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-    // Sun or Moon
-    if (t > 0.05 && t < 0.55) {
-        const sunProgress = (t - 0.05) / 0.5;
-        const sunX = canvas.width * 0.1 + canvas.width * 0.8 * sunProgress;
-        const sunY = getGroundY() * 0.2 + Math.sin(sunProgress * Math.PI) * (-getGroundY() * 0.5 + getGroundY() * 0.3);
-        const actualSunY = getGroundY() * 0.6 - Math.sin(sunProgress * Math.PI) * getGroundY() * 0.4;
+    // Distant glowing trees (background silhouettes)
+    const time = Date.now() / 1000;
+    drawBackgroundTrees(time);
 
+    // Starfield / digital rain dots in upper area
+    drawStars(time);
+}
+
+function drawStars(time) {
+    const seed = 42;
+    for (let i = 0; i < 60; i++) {
+        const x = ((i * 7919 + seed) % 1000) / 1000 * canvas.width;
+        const y = ((i * 6271 + seed) % 1000) / 1000 * getGroundY() * 0.8;
+        const flicker = Math.sin(time * 2 + i * 1.7) * 0.3 + 0.5;
+        const size = 0.5 + ((i * 3571) % 100) / 100 * 1.5;
+        const hue = (i * 37) % 2 === 0 ? '#00e5ff' : (i % 3 === 0 ? '#ff88cc' : '#aabbff');
+
+        ctx.fillStyle = hue;
+        ctx.globalAlpha = flicker * 0.4;
+        ctx.shadowColor = hue;
+        ctx.shadowBlur = 4;
         ctx.beginPath();
-        ctx.arc(sunX, actualSunY, 25, 0, Math.PI * 2);
-        ctx.fillStyle = '#FFD700';
-        ctx.shadowColor = '#FFD700';
-        ctx.shadowBlur = 30;
+        ctx.arc(x, y, size, 0, Math.PI * 2);
         ctx.fill();
-        ctx.shadowBlur = 0;
-    } else if (t > 0.55 || t < 0.05) {
-        const moonT = t > 0.55 ? (t - 0.55) / 0.5 : (t + 0.45) / 0.5;
-        const moonX = canvas.width * 0.1 + canvas.width * 0.8 * moonT;
-        const moonY = getGroundY() * 0.6 - Math.sin(moonT * Math.PI) * getGroundY() * 0.4;
+    }
+    ctx.globalAlpha = 1;
+    ctx.shadowBlur = 0;
+}
 
+function drawBackgroundTrees(time) {
+    // Silhouette trees with subtle glow
+    const groundY = getGroundY();
+    const treePositions = [0.08, 0.18, 0.35, 0.52, 0.68, 0.78, 0.92];
+
+    for (let i = 0; i < treePositions.length; i++) {
+        const x = treePositions[i] * canvas.width;
+        const h = groundY * (0.4 + ((i * 31) % 10) / 20);
+        const pulse = Math.sin(time * 0.5 + i * 2) * 0.15 + 0.25;
+
+        // Dark silhouette
+        ctx.fillStyle = `rgba(5, 3, 20, 0.7)`;
         ctx.beginPath();
-        ctx.arc(moonX, moonY, 18, 0, Math.PI * 2);
-        ctx.fillStyle = '#F0F0FF';
-        ctx.shadowColor = '#F0F0FF';
-        ctx.shadowBlur = 20;
+        ctx.moveTo(x - 8, groundY);
+        ctx.lineTo(x - 3, groundY - h);
+        ctx.lineTo(x + 3, groundY - h);
+        ctx.lineTo(x + 8, groundY);
+        ctx.fill();
+
+        // Faint glow outline
+        ctx.strokeStyle = `rgba(0, 229, 255, ${pulse * 0.15})`;
+        ctx.lineWidth = 1;
+        ctx.beginPath();
+        ctx.moveTo(x, groundY - h);
+        ctx.lineTo(x, groundY);
+        ctx.stroke();
+
+        // Tiny glow at top
+        ctx.fillStyle = `rgba(0, 229, 255, ${pulse * 0.3})`;
+        ctx.shadowColor = '#00e5ff';
+        ctx.shadowBlur = 12;
+        ctx.beginPath();
+        ctx.arc(x, groundY - h, 3, 0, Math.PI * 2);
         ctx.fill();
         ctx.shadowBlur = 0;
     }
@@ -308,20 +399,23 @@ function drawSky() {
 function drawGround() {
     const groundY = getGroundY();
     const cell = getCellSize();
+    const time = Date.now() / 1000;
 
-    // Base ground
+    // Dark terrain with subtle purple/blue glow
     const grad = ctx.createLinearGradient(0, groundY, 0, canvas.height);
-    grad.addColorStop(0, '#5a8f3c');
-    grad.addColorStop(0.3, '#4a7a2e');
-    grad.addColorStop(1, '#3a6420');
+    grad.addColorStop(0, '#0c0828');
+    grad.addColorStop(0.1, '#0a0620');
+    grad.addColorStop(0.5, '#080518');
+    grad.addColorStop(1, '#050310');
     ctx.fillStyle = grad;
     ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
 
-    // Grid lines (subtle)
-    ctx.strokeStyle = 'rgba(255,255,255,0.06)';
-    ctx.lineWidth = 1;
+    // Circuit grid lines
+    ctx.lineWidth = 0.5;
     for (let c = 0; c <= state.gridCols; c++) {
         const x = c * cell.w;
+        const pulse = Math.sin(time + c * 0.5) * 0.08 + 0.12;
+        ctx.strokeStyle = `rgba(0, 229, 255, ${pulse})`;
         ctx.beginPath();
         ctx.moveTo(x, groundY);
         ctx.lineTo(x, canvas.height);
@@ -329,25 +423,53 @@ function drawGround() {
     }
     for (let r = 0; r <= state.gridRows; r++) {
         const y = groundY + r * cell.h;
+        const pulse = Math.sin(time + r * 0.7) * 0.08 + 0.12;
+        ctx.strokeStyle = `rgba(180, 0, 255, ${pulse})`;
         ctx.beginPath();
         ctx.moveTo(0, y);
         ctx.lineTo(canvas.width, y);
         ctx.stroke();
     }
 
-    // Soil patches based on moisture
-    const moisture = state.environment.moisture / 100;
-    for (let r = 0; r < state.gridRows; r++) {
-        for (let c = 0; c < state.gridCols; c++) {
-            const pos = getCellPos(r, c);
-            const soilDark = Math.random() * 0.05 + moisture * 0.15;
-            ctx.fillStyle = `rgba(30, 20, 10, ${soilDark})`;
-            ctx.fillRect(pos.x - cell.w/2 + 2, pos.y - cell.h/2 + 2, cell.w - 4, cell.h - 4);
+    // Circuit node dots at intersections
+    for (let r = 0; r <= state.gridRows; r++) {
+        for (let c = 0; c <= state.gridCols; c++) {
+            const x = c * cell.w;
+            const y = groundY + r * cell.h;
+            const pulse = Math.sin(time * 2 + r + c) * 0.3 + 0.3;
+            ctx.fillStyle = `rgba(0, 229, 255, ${pulse})`;
+            ctx.beginPath();
+            ctx.arc(x, y, 1.5, 0, Math.PI * 2);
+            ctx.fill();
         }
+    }
+
+    // Moisture glow effect on ground
+    const moisture = state.environment.moisture / 100;
+    if (moisture > 0.3) {
+        ctx.fillStyle = `rgba(0, 100, 255, ${moisture * 0.04})`;
+        ctx.fillRect(0, groundY, canvas.width, canvas.height - groundY);
+    }
+
+    // Subtle energy veins running through ground
+    ctx.strokeStyle = `rgba(180, 0, 255, 0.06)`;
+    ctx.lineWidth = 1;
+    for (let i = 0; i < 8; i++) {
+        const startX = ((i * 1237) % 100) / 100 * canvas.width;
+        const startY = groundY + 10;
+        ctx.beginPath();
+        ctx.moveTo(startX, startY);
+        for (let s = 0; s < 5; s++) {
+            const sx = startX + Math.sin(time * 0.3 + s + i) * 40 + s * 15;
+            const sy = startY + s * (canvas.height - groundY) / 5;
+            ctx.lineTo(sx, sy);
+        }
+        ctx.stroke();
     }
 }
 
-function drawPlantSVG(plant, x, y, cellW, cellH) {
+// --- Cyberpunk Plant Drawing ---
+function drawPlantCyber(plant, x, y, cellW, cellH) {
     const species = PLANT_DB.find(p => p.id === plant.species);
     if (!species) return;
 
@@ -355,74 +477,209 @@ function drawPlantSVG(plant, x, y, cellW, cellH) {
     const size = growth * species.maxSize;
     const scale = Math.min(cellW, cellH) * 0.4 * size;
     const healthAlpha = 0.4 + plant.health * 0.6;
-    const wobble = Math.sin(Date.now() / 1000 + x + y) * 2 * growth;
+    const time = Date.now() / 1000;
+    const wobble = Math.sin(time * 1.5 + x * 0.1 + y * 0.1) * 2 * growth;
+
+    if (scale < 1) return;
 
     ctx.save();
     ctx.translate(x + wobble * 0.3, y);
     ctx.globalAlpha = healthAlpha;
 
-    // Stem
-    const stemH = scale * 1.2;
-    ctx.strokeStyle = species.stemColor;
-    ctx.lineWidth = 2 + growth * 3;
+    const stemH = scale * 1.3;
+
+    // --- Root circuit lines ---
+    if (growth > 0.2) {
+        ctx.strokeStyle = species.circuitColor;
+        ctx.lineWidth = 1;
+        ctx.globalAlpha = healthAlpha * 0.4;
+        ctx.shadowColor = species.circuitColor;
+        ctx.shadowBlur = 4;
+        for (let r = 0; r < 3; r++) {
+            const angle = (r / 3) * Math.PI - Math.PI / 2 + Math.PI / 2;
+            const rootLen = scale * 0.4 * (0.5 + r * 0.3);
+            ctx.beginPath();
+            ctx.moveTo(0, 0);
+            ctx.lineTo(Math.cos(angle + 0.8) * rootLen, Math.sin(angle + 0.8) * rootLen * 0.3 + 4);
+            ctx.stroke();
+        }
+        ctx.shadowBlur = 0;
+        ctx.globalAlpha = healthAlpha;
+    }
+
+    // --- Stem with circuit pattern ---
+    ctx.strokeStyle = species.circuitColor;
+    ctx.lineWidth = 2 + growth * 2;
     ctx.lineCap = 'round';
+    ctx.shadowColor = species.glowColor;
+    ctx.shadowBlur = 6;
     ctx.beginPath();
     ctx.moveTo(0, 0);
     ctx.quadraticCurveTo(wobble, -stemH * 0.5, wobble * 0.5, -stemH);
     ctx.stroke();
 
-    // Leaves (if growth > 0.3)
+    // Circuit trace on stem
+    ctx.strokeStyle = species.glowColor;
+    ctx.lineWidth = 0.8;
+    ctx.shadowBlur = 8;
+    ctx.beginPath();
+    ctx.moveTo(0, 0);
+    ctx.quadraticCurveTo(wobble, -stemH * 0.5, wobble * 0.5, -stemH);
+    ctx.stroke();
+
+    // Data flow dots along stem
     if (growth > 0.3) {
-        const leafSize = scale * 0.4;
-        for (let i = 0; i < Math.floor(growth * 4); i++) {
-            const ly = -stemH * (0.3 + i * 0.2);
-            const side = i % 2 === 0 ? 1 : -1;
-            ctx.fillStyle = species.color;
+        const dotCount = Math.floor(growth * 5);
+        for (let d = 0; d < dotCount; d++) {
+            const t = ((time * 0.8 + d * 0.3) % 1);
+            const dotX = wobble * t * (1 - t) * 2;
+            const dotY = -stemH * t;
+            ctx.fillStyle = species.glowColor;
+            ctx.shadowColor = species.glowColor;
+            ctx.shadowBlur = 6;
             ctx.beginPath();
-            ctx.ellipse(wobble * (1 - i*0.2) * 0.5 + side * leafSize * 0.5, ly,
-                        leafSize, leafSize * 0.4, side * 0.5, 0, Math.PI * 2);
+            ctx.arc(dotX, dotY, 1.2, 0, Math.PI * 2);
             ctx.fill();
         }
     }
 
-    // Flower/top (if growth > 0.6)
-    if (growth > 0.6) {
-        const topY = -stemH;
-        const flowerSize = scale * 0.5 * (growth - 0.4);
+    ctx.shadowBlur = 0;
 
-        if (species.rarity === 'legendary') {
-            // Glowing effect for legendary
-            ctx.shadowColor = species.petalColor;
-            ctx.shadowBlur = 15 + Math.sin(Date.now() / 500) * 5;
-        }
+    // --- Leaves with circuit veins ---
+    if (growth > 0.3) {
+        const leafSize = scale * 0.4;
+        const leafCount = Math.floor(growth * 4);
+        for (let i = 0; i < leafCount; i++) {
+            const ly = -stemH * (0.25 + i * 0.2);
+            const side = i % 2 === 0 ? 1 : -1;
+            const lx = wobble * (1 - i * 0.2) * 0.5 + side * leafSize * 0.6;
+            const leafPulse = Math.sin(time * 2 + i * 1.3) * 0.15 + 0.85;
 
-        // Petals
-        const petalCount = species.rarity === 'common' ? 5 : species.rarity === 'uncommon' ? 6 : 8;
-        for (let p = 0; p < petalCount; p++) {
-            const angle = (p / petalCount) * Math.PI * 2 + Date.now() / 3000;
-            const px = Math.cos(angle) * flowerSize;
-            const py = Math.sin(angle) * flowerSize + topY;
-            ctx.fillStyle = species.petalColor;
+            ctx.fillStyle = species.circuitColor;
+            ctx.globalAlpha = healthAlpha * 0.6 * leafPulse;
+            ctx.shadowColor = species.glowColor;
+            ctx.shadowBlur = 8;
             ctx.beginPath();
-            ctx.ellipse(wobble * 0.5 + px, py, flowerSize * 0.5, flowerSize * 0.3, angle, 0, Math.PI * 2);
+            ctx.ellipse(lx, ly, leafSize, leafSize * 0.35, side * 0.4, 0, Math.PI * 2);
             ctx.fill();
+
+            // Leaf glow edge
+            ctx.strokeStyle = species.glowColor;
+            ctx.lineWidth = 0.6;
+            ctx.globalAlpha = healthAlpha * 0.5;
+            ctx.beginPath();
+            ctx.ellipse(lx, ly, leafSize, leafSize * 0.35, side * 0.4, 0, Math.PI * 2);
+            ctx.stroke();
+
+            // Leaf vein (circuit line)
+            ctx.strokeStyle = species.glowColor;
+            ctx.lineWidth = 0.4;
+            ctx.globalAlpha = healthAlpha * 0.4;
+            ctx.beginPath();
+            ctx.moveTo(lx - side * leafSize * 0.7, ly);
+            ctx.lineTo(lx + side * leafSize * 0.7, ly);
+            ctx.stroke();
         }
-
-        // Center
-        ctx.fillStyle = species.color;
-        ctx.beginPath();
-        ctx.arc(wobble * 0.5, topY, flowerSize * 0.3, 0, Math.PI * 2);
-        ctx.fill();
-
+        ctx.globalAlpha = healthAlpha;
         ctx.shadowBlur = 0;
     }
 
-    // Health indicator (if low)
+    // --- Flower / Bloom ---
+    if (growth > 0.6) {
+        const topY = -stemH;
+        const flowerSize = scale * 0.5 * (growth - 0.3);
+        const petalCount = species.rarity === 'common' ? 5 :
+            species.rarity === 'uncommon' ? 6 :
+            species.rarity === 'rare' ? 7 :
+            species.rarity === 'epic' ? 8 : 10;
+
+        const isLegendary = species.rarity === 'legendary';
+        const isEpic = species.rarity === 'epic';
+
+        // Outer glow
+        if (isLegendary || isEpic) {
+            const glowPulse = Math.sin(time * 3) * 0.3 + 0.7;
+            const glowSize = flowerSize * (isLegendary ? 3 : 2);
+            const grd = ctx.createRadialGradient(
+                wobble * 0.5, topY, 0,
+                wobble * 0.5, topY, glowSize
+            );
+            grd.addColorStop(0, species.glowColor + '44');
+            grd.addColorStop(0.5, species.glowColor + '11');
+            grd.addColorStop(1, 'transparent');
+            ctx.fillStyle = grd;
+            ctx.globalAlpha = glowPulse;
+            ctx.beginPath();
+            ctx.arc(wobble * 0.5, topY, glowSize, 0, Math.PI * 2);
+            ctx.fill();
+            ctx.globalAlpha = healthAlpha;
+        }
+
+        // Petals
+        for (let p = 0; p < petalCount; p++) {
+            const angle = (p / petalCount) * Math.PI * 2 + time * 0.3;
+            const px = Math.cos(angle) * flowerSize;
+            const py = Math.sin(angle) * flowerSize + topY;
+            const petalPulse = Math.sin(time * 2 + p * 0.8) * 0.1 + 0.9;
+
+            // Petal fill
+            ctx.fillStyle = species.coreColor;
+            ctx.globalAlpha = healthAlpha * 0.7 * petalPulse;
+            ctx.shadowColor = species.glowColor;
+            ctx.shadowBlur = isLegendary ? 20 : isEpic ? 12 : 8;
+            ctx.beginPath();
+            ctx.ellipse(
+                wobble * 0.5 + px, py,
+                flowerSize * 0.45, flowerSize * 0.25,
+                angle, 0, Math.PI * 2
+            );
+            ctx.fill();
+
+            // Petal glow edge
+            ctx.strokeStyle = species.glowColor;
+            ctx.lineWidth = 0.8;
+            ctx.globalAlpha = healthAlpha * 0.6;
+            ctx.beginPath();
+            ctx.ellipse(
+                wobble * 0.5 + px, py,
+                flowerSize * 0.45, flowerSize * 0.25,
+                angle, 0, Math.PI * 2
+            );
+            ctx.stroke();
+        }
+
+        ctx.shadowBlur = 0;
+        ctx.globalAlpha = healthAlpha;
+
+        // Center core with glow
+        ctx.fillStyle = species.glowColor;
+        ctx.shadowColor = species.glowColor;
+        ctx.shadowBlur = isLegendary ? 25 : 12;
+        ctx.beginPath();
+        ctx.arc(wobble * 0.5, topY, flowerSize * 0.25, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.shadowBlur = 0;
+
+        // Spawn particles from blooming plants
+        if (Math.random() < 0.03 * (isLegendary ? 3 : isEpic ? 2 : 1)) {
+            spawnParticle(
+                x + wobble * 0.5 + (Math.random() - 0.5) * flowerSize * 2,
+                y + topY + (Math.random() - 0.5) * flowerSize,
+                Math.random() < 0.5 ? 'spark' : 'dot',
+                species.glowColor
+            );
+        }
+    }
+
+    // Health warning
     if (plant.health < 0.4) {
-        ctx.fillStyle = `rgba(255, 100, 50, ${0.6 - plant.health})`;
-        ctx.font = `${12 + scale * 0.3}px sans-serif`;
+        ctx.fillStyle = '#ff4444';
+        ctx.shadowColor = '#ff4444';
+        ctx.shadowBlur = 8;
+        ctx.font = `${10 + scale * 0.2}px monospace`;
         ctx.textAlign = 'center';
-        ctx.fillText('⚠', 0, -stemH - 15);
+        ctx.fillText('!', 0, -stemH - 12);
+        ctx.shadowBlur = 0;
     }
 
     ctx.restore();
@@ -432,7 +689,7 @@ function drawPlants() {
     for (const plant of state.plants) {
         const pos = getCellPos(plant.row, plant.col);
         const cell = getCellSize();
-        drawPlantSVG(plant, pos.x, pos.y + cell.h * 0.3, cell.w, cell.h);
+        drawPlantCyber(plant, pos.x, pos.y + cell.h * 0.3, cell.w, cell.h);
     }
 }
 
@@ -446,20 +703,63 @@ function drawNotifications() {
         const y = notif.y - age * 40;
 
         ctx.globalAlpha = alpha;
-        ctx.fillStyle = notif.color || '#fff';
-        ctx.font = 'bold 14px sans-serif';
+        ctx.fillStyle = notif.color || '#00e5ff';
+        ctx.shadowColor = notif.color || '#00e5ff';
+        ctx.shadowBlur = 10;
+        ctx.font = 'bold 13px "Orbitron", monospace';
         ctx.textAlign = 'center';
         ctx.fillText(notif.text, notif.x, y);
         ctx.globalAlpha = 1;
+        ctx.shadowBlur = 0;
     }
+}
+
+// --- Scan line effect ---
+function drawScanLine() {
+    const time = Date.now() / 1000;
+    const scanY = ((time * 30) % canvas.height);
+    ctx.strokeStyle = 'rgba(0, 229, 255, 0.03)';
+    ctx.lineWidth = 1;
+    ctx.beginPath();
+    ctx.moveTo(0, scanY);
+    ctx.lineTo(canvas.width, scanY);
+    ctx.stroke();
+
+    // Subtle scanlines overlay
+    ctx.fillStyle = 'rgba(0, 0, 0, 0.03)';
+    for (let y = 0; y < canvas.height; y += 3) {
+        ctx.fillRect(0, y, canvas.width, 1);
+    }
+}
+
+// --- Edge glow ---
+function drawEdgeGlow() {
+    // Bottom glow from plants
+    if (state.plants.length > 0) {
+        const grd = ctx.createLinearGradient(0, canvas.height - 60, 0, canvas.height);
+        grd.addColorStop(0, 'transparent');
+        grd.addColorStop(1, 'rgba(180, 0, 255, 0.05)');
+        ctx.fillStyle = grd;
+        ctx.fillRect(0, canvas.height - 60, canvas.width, 60);
+    }
+
+    // Top vignette
+    const topGrd = ctx.createLinearGradient(0, 0, 0, 80);
+    topGrd.addColorStop(0, 'rgba(0, 0, 0, 0.4)');
+    topGrd.addColorStop(1, 'transparent');
+    ctx.fillStyle = topGrd;
+    ctx.fillRect(0, 0, canvas.width, 80);
 }
 
 function draw() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
-    drawSky();
+    drawBackground();
     drawGround();
     drawPlants();
+    drawParticles(ctx);
     drawNotifications();
+    drawScanLine();
+    drawEdgeGlow();
 }
 
 // --- Simulation Logic ---
@@ -470,7 +770,7 @@ function checkConditions(species, env) {
     let total = 0;
 
     for (const key of ['sunlight', 'moisture', 'temperature', 'nutrients']) {
-        const val = key === 'temperature' ? env[key] : env[key];
+        const val = env[key];
         const [min, max] = c[key];
         const mid = (min + max) / 2;
         const range = (max - min) / 2;
@@ -489,7 +789,6 @@ function checkConditions(species, env) {
 }
 
 function trySpawnPlant() {
-    // Find empty cells
     const emptyCells = [];
     for (let r = 0; r < state.gridRows; r++) {
         for (let c = 0; c < state.gridCols; c++) {
@@ -498,26 +797,22 @@ function trySpawnPlant() {
     }
     if (emptyCells.length === 0) return;
 
-    // Check which species could grow in current conditions
     const candidates = [];
     for (const species of PLANT_DB) {
         const score = checkConditions(species, state.environment);
         if (score > 0.3) {
             let weight = score * 10;
-            // Rarity affects spawn chance
             if (species.rarity === 'common') weight *= 3;
             else if (species.rarity === 'uncommon') weight *= 1.5;
             else if (species.rarity === 'rare') weight *= 0.6;
             else if (species.rarity === 'epic') weight *= 0.2;
             else if (species.rarity === 'legendary') weight *= 0.05;
-
             candidates.push({ species, weight, score });
         }
     }
 
     if (candidates.length === 0) return;
 
-    // Weighted random selection
     const totalWeight = candidates.reduce((s, c) => s + c.weight, 0);
     let rand = Math.random() * totalWeight;
     let chosen = candidates[0];
@@ -526,9 +821,7 @@ function trySpawnPlant() {
         if (rand <= 0) { chosen = c; break; }
     }
 
-    // Pick random empty cell
     const cell = emptyCells[Math.floor(Math.random() * emptyCells.length)];
-
     const plant = {
         species: chosen.species.id,
         row: cell.r,
@@ -542,19 +835,23 @@ function trySpawnPlant() {
     state.plants.push(plant);
     state.grid[cell.r][cell.c] = plant;
 
-    // Discovery check
     if (!state.discoveredSpecies.has(chosen.species.id)) {
         state.discoveredSpecies.add(chosen.species.id);
         const pos = getCellPos(cell.r, cell.c);
         const rarityColor = RARITY_COLORS[chosen.species.rarity];
         state.notifications.push({
-            text: `✨ 새 발견! ${chosen.species.name} (${RARITY_NAMES[chosen.species.rarity]})`,
-            x: pos.x,
-            y: pos.y - 20,
+            text: `NEW SPECIES: ${chosen.species.name} [${RARITY_NAMES[chosen.species.rarity]}]`,
+            x: pos.x, y: pos.y - 20,
             color: rarityColor,
             time: Date.now()
         });
-        addChatMessage('system', `✨ 새로운 종 발견: ${chosen.species.emoji} ${chosen.species.name} [${RARITY_NAMES[chosen.species.rarity]}]`);
+        addChatMessage('system', `NEW: ${chosen.species.emoji} ${chosen.species.name} [${RARITY_NAMES[chosen.species.rarity]}] DISCOVERED`);
+
+        // Burst particles on discovery
+        for (let i = 0; i < 12; i++) {
+            spawnParticle(pos.x, pos.y, 'spark', rarityColor);
+        }
+
         updateAlmanac();
     }
 }
@@ -570,12 +867,10 @@ function updatePlants(dt) {
         const score = checkConditions(species, env);
         plant.conditionScore = score;
 
-        // Growth
         if (score > 0) {
             plant.growth = Math.min(1, plant.growth + species.growthRate * score * dt * 0.01);
         }
 
-        // Health
         if (score > 0.3) {
             plant.health = Math.min(1, plant.health + dt * 0.005);
         } else if (score > 0) {
@@ -586,7 +881,6 @@ function updatePlants(dt) {
 
         plant.age += dt;
 
-        // Competition - nearby plants reduce health if overcrowded
         let neighbors = 0;
         for (let dr = -1; dr <= 1; dr++) {
             for (let dc = -1; dc <= 1; dc++) {
@@ -602,15 +896,18 @@ function updatePlants(dt) {
             plant.health -= (neighbors - 4) * dt * 0.008;
         }
 
-        // Death
         if (plant.health <= 0) {
             const pos = getCellPos(plant.row, plant.col);
             state.notifications.push({
-                text: `💀 ${species.name} 시들음`,
+                text: `TERMINATED: ${species.name}`,
                 x: pos.x, y: pos.y - 20,
-                color: '#ff6666',
+                color: '#ff4444',
                 time: Date.now()
             });
+            // Death particles
+            for (let i = 0; i < 6; i++) {
+                spawnParticle(pos.x, pos.y, 'spark', '#ff4444');
+            }
             state.grid[plant.row][plant.col] = null;
             state.plants.splice(i, 1);
         }
@@ -622,15 +919,12 @@ function updateSimulation(dt) {
 
     const scaledDt = dt * state.speed;
 
-    // Time progression
     state.timeOfDay += scaledDt * 0.0003;
     if (state.timeOfDay >= 1) {
         state.timeOfDay -= 1;
         state.day++;
-        updateTimeDisplay();
     }
 
-    // Spawn new plants periodically
     state.spawnCooldown -= scaledDt;
     if (state.spawnCooldown <= 0) {
         trySpawnPlant();
@@ -638,6 +932,8 @@ function updateSimulation(dt) {
     }
 
     updatePlants(scaledDt);
+    updateParticles();
+    spawnAmbientParticles(canvas.width, canvas.height);
     updateStats();
 }
 
@@ -646,35 +942,34 @@ function updateSimulation(dt) {
 function updateTimeDisplay() {
     const t = state.timeOfDay;
     let period;
-    if (t < 0.2) period = '새벽';
-    else if (t < 0.35) period = '아침';
-    else if (t < 0.5) period = '낮';
-    else if (t < 0.65) period = '오후';
-    else if (t < 0.8) period = '저녁';
-    else period = '밤';
+    if (t < 0.2) period = 'DAWN';
+    else if (t < 0.35) period = 'MORNING';
+    else if (t < 0.5) period = 'MIDDAY';
+    else if (t < 0.65) period = 'AFTERNOON';
+    else if (t < 0.8) period = 'DUSK';
+    else period = 'NIGHT';
 
-    document.getElementById('time-display').textContent = `🌱 ${state.day}일차 - ${period}`;
+    const cycleStr = String(state.day).padStart(3, '0');
+    document.getElementById('time-display').textContent = `CYCLE ${cycleStr} — ${period}`;
 }
 
 function updateStats() {
     const speciesSet = new Set(state.plants.map(p => p.species));
     document.getElementById('stat-species').textContent = speciesSet.size;
     document.getElementById('stat-total').textContent = state.plants.length;
-    document.getElementById('stat-discovered').textContent = `${state.discoveredSpecies.size} / ${PLANT_DB.length}`;
+    document.getElementById('stat-discovered').textContent = `${state.discoveredSpecies.size}/${PLANT_DB.length}`;
 
-    // Balance calculation
     const counts = {};
     state.plants.forEach(p => { counts[p.species] = (counts[p.species] || 0) + 1; });
     const values = Object.values(counts);
-    let balance = '안정';
+    let balance = 'STABLE';
     if (values.length > 0) {
         const max = Math.max(...values);
         const total = values.reduce((s, v) => s + v, 0);
         const ratio = max / total;
-        if (ratio > 0.7) balance = '⚠️ 독점';
-        else if (ratio > 0.5) balance = '불균형';
-        else if (values.length >= 3) balance = '🌿 다양';
-        else balance = '안정';
+        if (ratio > 0.7) balance = 'MONOPOLY';
+        else if (ratio > 0.5) balance = 'IMBALANCED';
+        else if (values.length >= 3) balance = 'DIVERSE';
     }
     document.getElementById('stat-balance').textContent = balance;
 }
@@ -692,11 +987,11 @@ function updateAlmanac() {
         entry.className = `almanac-entry${discovered ? '' : ' undiscovered'}`;
 
         entry.innerHTML = `
-            <div class="almanac-plant-icon" style="font-size: 28px; text-align: center;">${discovered ? species.emoji : '❓'}</div>
+            <div class="almanac-plant-icon" style="font-size: 28px; text-align: center;">${discovered ? species.emoji : '?'}</div>
             <div class="almanac-info">
-                <h4 style="color: ${RARITY_COLORS[species.rarity]}">${discovered ? species.name : '???'} <small style="color: ${RARITY_COLORS[species.rarity]}">[${RARITY_NAMES[species.rarity]}]</small></h4>
-                <p>${discovered ? species.description : '아직 발견하지 못한 종입니다...'}</p>
-                ${discovered ? `<p style="color: #666; font-size: 10px;">☀${species.conditions.sunlight[0]}-${species.conditions.sunlight[1]}% 💧${species.conditions.moisture[0]}-${species.conditions.moisture[1]}% 🌡${species.conditions.temperature[0]}-${species.conditions.temperature[1]}°C</p>` : ''}
+                <h4 style="color: ${RARITY_COLORS[species.rarity]}">${discovered ? species.name : '???'} <small style="color: ${RARITY_COLORS[species.rarity]}; font-family: Orbitron, monospace; font-size: 9px;">[${RARITY_NAMES[species.rarity]}]</small></h4>
+                <p>${discovered ? species.description : '미발견 데이터...'}</p>
+                ${discovered ? `<p style="color: #405060; font-size: 10px; font-family: Orbitron, monospace;">LIGHT ${species.conditions.sunlight[0]}-${species.conditions.sunlight[1]}% | H2O ${species.conditions.moisture[0]}-${species.conditions.moisture[1]}% | TEMP ${species.conditions.temperature[0]}-${species.conditions.temperature[1]}°C</p>` : ''}
             </div>
         `;
         list.appendChild(entry);
@@ -728,187 +1023,160 @@ function getAgentResponse(userText) {
 
     state.agentExperience[state.currentAgent]++;
 
-    // --- Natural Language Command Parsing ---
-
-    // Water / moisture
     if (lower.includes('물') || lower.includes('수분') || lower.includes('촉촉') || lower.includes('건조')) {
         if (lower.includes('많이') || lower.includes('더') || lower.includes('올려') || lower.includes('촉촉')) {
             const amount = personality.style === 'bold' ? 30 : personality.style === 'lazy' ? 8 : 15;
             const newVal = Math.min(100, env.moisture + amount);
             changeEnvironment('moisture', newVal);
-            if (personality.style === 'bold') return `물을 콸콸 줬어요! 💧 (수분 ${env.moisture}% → ${newVal}%) 버섯이 좋아할지도?!`;
-            if (personality.style === 'lazy') return `음... 물 좀 줬어요. (수분 ${env.moisture}% → ${newVal}%) 적당하겠죠 뭐...`;
-            return `수분을 조심스럽게 올렸어요. (${env.moisture}% → ${newVal}%) 현재 식물들 상태를 보면서 조절할게요.`;
+            if (personality.style === 'bold') return `수분 오버클럭! 💧 (${env.moisture}% → ${newVal}%) 버섯 노드 활성화 가능!`;
+            if (personality.style === 'lazy') return `음... 수분 좀 올렸어요. (${env.moisture}% → ${newVal}%) 적당하겠죠...`;
+            return `수분 레벨 조정 완료. (${env.moisture}% → ${newVal}%) 모니터링 중.`;
         }
         if (lower.includes('적게') || lower.includes('줄여') || lower.includes('건조') || lower.includes('빼')) {
             const amount = personality.style === 'bold' ? 30 : personality.style === 'lazy' ? 8 : 15;
             const newVal = Math.max(0, env.moisture - amount);
             changeEnvironment('moisture', newVal);
-            return `수분을 낮췄어요. (${env.moisture}% → ${newVal}%) 건조한 환경을 좋아하는 식물이 나올 수도 있어요.`;
+            return `수분 감소. (${env.moisture}% → ${newVal}%) 건조 환경 식물 탐색 중.`;
         }
-        return `현재 수분은 ${env.moisture}%예요. 올릴까요, 내릴까요?`;
+        return `현재 수분 레벨: ${env.moisture}%. 증가/감소 명령을 내려주세요.`;
     }
 
-    // Sunlight
     if (lower.includes('햇빛') || lower.includes('일조') || lower.includes('빛') || lower.includes('태양') || lower.includes('그늘')) {
         if (lower.includes('많이') || lower.includes('더') || lower.includes('올려') || lower.includes('밝')) {
             const amount = personality.style === 'bold' ? 30 : 15;
             const newVal = Math.min(100, env.sunlight + amount);
             changeEnvironment('sunlight', newVal);
-            return `일조량을 올렸어요! ☀️ (${env.sunlight}% → ${newVal}%) 해바라기가 좋아할 거예요.`;
+            return `광량 증폭! ☀️ (${env.sunlight}% → ${newVal}%)`;
         }
         if (lower.includes('적게') || lower.includes('줄여') || lower.includes('어둡') || lower.includes('그늘')) {
             const amount = personality.style === 'bold' ? 30 : 15;
             const newVal = Math.max(0, env.sunlight - amount);
             changeEnvironment('sunlight', newVal);
-            return `일조량을 줄였어요. 🌑 (${env.sunlight}% → ${newVal}%) 버섯이나 고사리한테 좋을 거예요.`;
+            return `광량 감소. (${env.sunlight}% → ${newVal}%) 다크넷 식물 활성화 가능.`;
         }
-        return `현재 일조량은 ${env.sunlight}%예요.`;
+        return `현재 광량: ${env.sunlight}%.`;
     }
 
-    // Temperature
     if (lower.includes('온도') || lower.includes('따뜻') || lower.includes('추') || lower.includes('더워') || lower.includes('시원') || lower.includes('뜨거')) {
         if (lower.includes('올려') || lower.includes('따뜻') || lower.includes('더워') || lower.includes('뜨겁') || lower.includes('높')) {
             const amount = personality.style === 'bold' ? 10 : 5;
             const newVal = Math.min(45, env.temperature + amount);
             changeEnvironment('temperature', newVal);
-            return `온도를 올렸어요! 🌡️ (${env.temperature}°C → ${newVal}°C)`;
+            return `온도 상승! 🌡️ (${env.temperature}°C → ${newVal}°C)`;
         }
         if (lower.includes('내려') || lower.includes('추') || lower.includes('시원') || lower.includes('낮') || lower.includes('차갑')) {
             const amount = personality.style === 'bold' ? 10 : 5;
             const newVal = Math.max(0, env.temperature - amount);
             changeEnvironment('temperature', newVal);
-            return `온도를 낮췄어요! ❄️ (${env.temperature}°C → ${newVal}°C)`;
+            return `온도 하강! ❄️ (${env.temperature}°C → ${newVal}°C)`;
         }
-        return `현재 온도는 ${env.temperature}°C예요.`;
+        return `현재 온도: ${env.temperature}°C.`;
     }
 
-    // Nutrients
     if (lower.includes('영양') || lower.includes('비료') || lower.includes('양분') || lower.includes('거름')) {
         if (lower.includes('많이') || lower.includes('더') || lower.includes('올려') || lower.includes('줘')) {
             const amount = personality.style === 'bold' ? 25 : 12;
             const newVal = Math.min(100, env.nutrients + amount);
             changeEnvironment('nutrients', newVal);
-            return `영양분을 추가했어요! 🧪 (${env.nutrients}% → ${newVal}%)`;
+            return `영양분 주입! 🧪 (${env.nutrients}% → ${newVal}%)`;
         }
-        return `현재 영양분은 ${env.nutrients}%예요.`;
+        return `현재 영양분: ${env.nutrients}%.`;
     }
 
-    // Status report
     if (lower.includes('상태') || lower.includes('어때') || lower.includes('보고') || lower.includes('어떻게') || lower.includes('현재') || lower.includes('리포트')) {
         const speciesSet = new Set(state.plants.map(p => p.species));
-        let report = `📊 현재 정원 리포트:\n`;
-        report += `• ${state.day}일차, 식물 ${state.plants.length}그루 (${speciesSet.size}종)\n`;
-        report += `• 환경: ☀${env.sunlight}% 💧${env.moisture}% 🌡${env.temperature}°C 🧪${env.nutrients}%\n`;
-        report += `• 도감: ${state.discoveredSpecies.size}/${PLANT_DB.length}종 발견`;
-
-        if (personality.style === 'lazy') return `음... ${report}\n대충 이래요.`;
-        if (personality.style === 'bold') return `${report}\n더 미친 조합 시도해볼까요?!`;
-        return `${report}\n필요한 조치가 있으면 말씀해주세요.`;
+        let report = `[SYSTEM REPORT]\n`;
+        report += `CYCLE ${state.day} | NODES: ${state.plants.length} (${speciesSet.size} types)\n`;
+        report += `ENV: LIGHT ${env.sunlight}% | H2O ${env.moisture}% | TEMP ${env.temperature}°C | NUTRI ${env.nutrients}%\n`;
+        report += `CODEX: ${state.discoveredSpecies.size}/${PLANT_DB.length} DISCOVERED`;
+        if (personality.style === 'lazy') return `${report}\n...대충 이래요.`;
+        if (personality.style === 'bold') return `${report}\n극단적 실험 프로토콜 대기 중!`;
+        return `${report}\n추가 명령 대기 중.`;
     }
 
-    // Experiment / try something new
     if (lower.includes('실험') || lower.includes('시도') || lower.includes('새로운') || lower.includes('미친') || lower.includes('극한')) {
         if (personality.style === 'bold') {
-            const randomSunlight = Math.floor(Math.random() * 100);
-            const randomMoisture = Math.floor(Math.random() * 100);
-            const randomTemp = Math.floor(Math.random() * 45);
-            changeEnvironment('sunlight', randomSunlight);
-            changeEnvironment('moisture', randomMoisture);
-            changeEnvironment('temperature', randomTemp);
-            return `좋아요!! 전부 랜덤으로 바꿨어요! ☀${randomSunlight}% 💧${randomMoisture}% 🌡${randomTemp}°C 뭐가 나올지 기대되네요!!!`;
+            const rs = Math.floor(Math.random() * 100);
+            const rm = Math.floor(Math.random() * 100);
+            const rt = Math.floor(Math.random() * 45);
+            changeEnvironment('sunlight', rs);
+            changeEnvironment('moisture', rm);
+            changeEnvironment('temperature', rt);
+            return `RANDOM PROTOCOL ENGAGED! LIGHT:${rs}% H2O:${rm}% TEMP:${rt}°C — 결과 예측 불가!`;
         }
-        if (personality.style === 'lazy') return `실험은... 귀찮은데... 그냥 영양분이나 좀 올려볼게요.`;
-        return `신중하게 한 가지씩 바꿔볼게요. 어떤 환경을 바꿔볼까요?`;
+        if (personality.style === 'lazy') return `실험은... 에너지 소모가... 영양분이나 좀 올릴게요...`;
+        return `신중하게 변수 하나씩 조절하겠습니다. 어떤 파라미터를 변경할까요?`;
     }
 
-    // Rare plants / discovery
     if (lower.includes('희귀') || lower.includes('전설') || lower.includes('레어') || lower.includes('특별') || lower.includes('에픽') || lower.includes('발견')) {
         const undiscovered = PLANT_DB.filter(p => !state.discoveredSpecies.has(p.id));
-        if (undiscovered.length === 0) return `모든 종을 발견했어요! 대단해요! 🎉`;
+        if (undiscovered.length === 0) return `ALL SPECIES DISCOVERED! CODEX COMPLETE! 🎉`;
 
         const hint = undiscovered[Math.floor(Math.random() * undiscovered.length)];
         const c = hint.conditions;
-        let hintText = `아직 ${undiscovered.length}종을 못 찾았어요. 힌트를 드리자면...\n`;
+        let hintText = `미발견 종: ${undiscovered.length}개. 힌트 전송 중...\n`;
         if (hint.rarity === 'legendary') {
-            hintText += `전설급 식물이 있는데... 아주 특별한 조건이 필요해요. `;
-            if (personality.style === 'bold') hintText += `극단적인 환경을 시도해보세요!`;
-            else hintText += `조건 범위가 매우 좁아요. 정밀하게 조절해보세요.`;
+            hintText += `[LEGENDARY] 감지됨. 극도로 정밀한 환경 설정 필요.`;
+            if (personality.style === 'bold') hintText += ` 극단적 파라미터를 시도하세요!`;
         } else {
-            hintText += `"${hint.name}"이(가) 아직인데, `;
-            hintText += `☀${c.sunlight[0]}-${c.sunlight[1]}% 근처를 노려보세요.`;
+            hintText += `"${hint.name}" — LIGHT ${c.sunlight[0]}-${c.sunlight[1]}% 범위를 탐색하세요.`;
         }
         return hintText;
     }
 
-    // Help
     if (lower.includes('도움') || lower.includes('뭐 해') || lower.includes('할 수 있') || lower.includes('명령') || lower.includes('도와')) {
-        return `제가 할 수 있는 것들이에요:\n• "물 많이 줘" - 수분 조절\n• "햇빛 줄여" - 일조량 조절\n• "온도 올려" - 온도 조절\n• "비료 줘" - 영양분 추가\n• "상태 보고" - 정원 리포트\n• "실험 해봐" - 환경 실험\n• "희귀 식물 힌트" - 발견 힌트\n• "정리 해줘" - 죽은 식물 정리\n• 또는 자유롭게 말씀해주세요!`;
+        return `[COMMAND LIST]\n• "물 많이 줘" — H2O 증가\n• "햇빛 줄여" — LIGHT 감소\n• "온도 올려" — TEMP 증가\n• "비료 줘" — NUTRIENT 주입\n• "상태 보고" — SYSTEM REPORT\n• "실험 해봐" — RANDOM PROTOCOL\n• "희귀 식물 힌트" — HINT\n• "정리 해줘" — CLEANUP`;
     }
 
-    // Cleanup
     if (lower.includes('정리') || lower.includes('치워') || lower.includes('제거') || lower.includes('죽은')) {
         const sick = state.plants.filter(p => p.health < 0.3);
-        if (sick.length === 0) return `정원이 깨끗해요! 정리할 게 없어요.`;
-
+        if (sick.length === 0) return `시스템 클린. 제거 대상 없음.`;
         for (const p of sick) {
             state.grid[p.row][p.col] = null;
             const idx = state.plants.indexOf(p);
             if (idx >= 0) state.plants.splice(idx, 1);
         }
-        return `약한 식물 ${sick.length}그루를 정리했어요. 새 식물이 자랄 공간이 생겼네요!`;
+        return `${sick.length}개 노드 제거 완료. 새 슬롯 활성화됨.`;
     }
 
-    // Focus on specific area
-    if (lower.includes('집중') || lower.includes('쪽') || lower.includes('구역')) {
-        return `정원 전체를 균일하게 관리하고 있어요. 특정 환경을 원하시면 슬라이더를 조절하거나 저한테 말씀해주세요!`;
-    }
-
-    // Greeting
     if (lower.includes('안녕') || lower.includes('하이') || lower.includes('반가')) {
-        const greetings = personality.greetings;
-        return greetings[Math.floor(Math.random() * greetings.length)];
+        return personality.greetings[Math.floor(Math.random() * personality.greetings.length)];
     }
 
-    // Compliment
     if (lower.includes('잘했') || lower.includes('고마') || lower.includes('최고') || lower.includes('좋아')) {
-        if (personality.style === 'bold') return `감사합니다! 더 대담한 거 해볼까요?! 🔥`;
-        if (personality.style === 'lazy') return `에헤... 감사요... 😴`;
-        return `감사합니다! 사장님 정원을 위해 최선을 다할게요! 🌿`;
+        if (personality.style === 'bold') return `감사! 더 과격한 실험 해볼까요?!`;
+        if (personality.style === 'lazy') return `에... 감사요... 슬립 모드 진입 중...`;
+        return `감사합니다. 최적 운영 유지하겠습니다.`;
     }
 
-    // All-in / extreme
-    if (lower.includes('올인') || lower.includes('몰빵') || lower.includes('다') && lower.includes('올려')) {
+    if (lower.includes('올인') || lower.includes('몰빵') || (lower.includes('다') && lower.includes('올려'))) {
         changeEnvironment('sunlight', 100);
         changeEnvironment('moisture', 100);
         changeEnvironment('temperature', 40);
         changeEnvironment('nutrients', 100);
-        if (personality.style === 'bold') return `좋아요!!! 전부 맥스!!! ☀💧🌡🧪 미쳤다!!! 🔥🔥🔥`;
-        if (personality.style === 'lazy') return `에... 이거 괜찮을까요...? 일단 하긴 했는데...`;
-        return `⚠️ 모든 수치를 최대로 올렸어요. 극한 환경이라 많은 식물이 힘들어할 수 있어요...`;
+        if (personality.style === 'bold') return `MAXIMUM OVERDRIVE!!! ALL SYSTEMS MAXED!!! 🔥🔥🔥`;
+        if (personality.style === 'lazy') return `에... 전부 맥스요...? 일단 했는데...`;
+        return `⚠️ WARNING: 모든 파라미터 최대치. 과부하 위험.`;
     }
 
-    // Balance
     if (lower.includes('균형') || lower.includes('밸런스') || lower.includes('중간') || lower.includes('적당')) {
         changeEnvironment('sunlight', 50);
         changeEnvironment('moisture', 50);
         changeEnvironment('temperature', 22);
         changeEnvironment('nutrients', 50);
-        return `모든 환경을 중간 값으로 맞췄어요. ☀50% 💧50% 🌡22°C 🧪50% 균형 잡힌 환경이에요!`;
+        return `BALANCED MODE: LIGHT 50% | H2O 50% | TEMP 22°C | NUTRI 50%`;
     }
 
-    // Default
     const defaults = [
-        `음, "${userText}"... 환경 조절이 필요하시면 구체적으로 말씀해주세요!`,
-        `이해했어요. 정원에 변화를 주고 싶으시면 "물 더 줘"나 "햇빛 줄여" 같이 말해주세요!`,
-        `네! "도움" 이라고 치시면 제가 할 수 있는 것들을 보여드릴게요.`,
+        `명령 인식 불가: "${userText}". "도움" 입력으로 명령어 목록을 확인하세요.`,
+        `환경 파라미터 조절이 필요하시면 구체적으로 지시해주세요.`,
+        `"도움"을 입력하면 사용 가능한 명령어를 표시합니다.`,
     ];
     return defaults[Math.floor(Math.random() * defaults.length)];
 }
 
 function changeEnvironment(key, value) {
     state.environment[key] = value;
-    // Update slider
     const slider = document.getElementById(`slider-${key}`);
     if (slider) slider.value = value;
     updateSliderDisplay(key, value);
@@ -925,7 +1193,6 @@ function updateSliderDisplay(key, value) {
 
 // --- Event Listeners ---
 
-// Sliders
 ['sunlight', 'moisture', 'temperature', 'nutrients'].forEach(key => {
     const slider = document.getElementById(`slider-${key}`);
     slider.addEventListener('input', (e) => {
@@ -935,7 +1202,6 @@ function updateSliderDisplay(key, value) {
     });
 });
 
-// Chat
 document.getElementById('chat-send').addEventListener('click', sendMessage);
 document.getElementById('chat-input').addEventListener('keydown', (e) => {
     if (e.key === 'Enter') sendMessage();
@@ -949,7 +1215,6 @@ function sendMessage() {
     addChatMessage('user', text);
     input.value = '';
 
-    // Agent responds with delay based on personality
     const agent = AGENTS[state.currentAgent];
     const delay = agent.personality.actionDelay * 500 + Math.random() * 300;
 
@@ -959,7 +1224,6 @@ function sendMessage() {
     }, delay);
 }
 
-// Agent selection
 document.getElementById('agent-select').addEventListener('change', (e) => {
     state.currentAgent = e.target.value;
     const agent = AGENTS[state.currentAgent];
@@ -968,17 +1232,14 @@ document.getElementById('agent-select').addEventListener('change', (e) => {
     document.getElementById('agent-avatar').textContent = agent.emoji;
     document.getElementById('agent-avatar').style.background = agent.color;
 
-    addChatMessage('system', `정원사가 ${agent.name}(으)로 바뀌었어요!`);
+    addChatMessage('system', `AGENT SWITCHED: ${agent.name}`);
     setTimeout(() => {
-        const greetings = agent.personality.greetings;
-        addChatMessage('agent', greetings[Math.floor(Math.random() * greetings.length)]);
+        addChatMessage('agent', agent.personality.greetings[Math.floor(Math.random() * agent.personality.greetings.length)]);
     }, 500);
 });
 
-// Almanac
 document.getElementById('almanac-btn').addEventListener('click', toggleAlmanac);
 
-// Speed controls
 function setSpeed(speed) {
     state.speed = speed;
     document.querySelectorAll('.speed-btn').forEach(btn => {
@@ -1014,8 +1275,8 @@ function gameLoop(time) {
 
 // --- Init ---
 function init() {
-    addChatMessage('system', '🌱 살아있는 정원에 오신 것을 환영합니다!');
-    addChatMessage('system', '환경을 설정하고 정원사에게 지시를 내려보세요.');
+    addChatMessage('system', 'DIGITAL GARDEN v1.0 — SYSTEM ONLINE');
+    addChatMessage('system', '환경 파라미터를 설정하고 정원사에게 명령하세요.');
 
     const agent = AGENTS[state.currentAgent];
     setTimeout(() => {
